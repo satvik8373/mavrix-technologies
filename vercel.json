@@ -11,6 +11,8 @@
   "rewrites": [
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/privacy/", "destination": "/privacy.html" },
+    { "source": "/privacy-policy", "destination": "/privacy.html" },
+    { "source": "/privacy-policy/", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/terms/", "destination": "/terms.html" },
     { "source": "/account-deletion", "destination": "/account-deletion.html" },
@@ -41,6 +43,10 @@
     },
     {
       "source": "/privacy(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate, s-maxage=0" }]
+    },
+    {
+      "source": "/privacy-policy(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate, s-maxage=0" }]
     },
     {

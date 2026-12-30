@@ -1,0 +1,154 @@
+@font-face{font-family:Grotesk;src:url(/media/grotesk.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Questrial;src:url(/media/Questrial.ttf) format("truetype");font-display:swap}
+:root{
+  --ink:#0a0b0a;--surface:#121412;--paper:#f5f4ee;--acid:#d6fa4a;--ash:#b3b4b0;
+  --line:#ffffff22;--danger:#ff8f8f;--danger-line:#ff6b6b59;--danger-bg:#191111;
+  --pad:clamp(20px,5vw,108px);
+  color-scheme:dark;
+  background:var(--ink);color:var(--paper);
+  font:clamp(15px,1.08vw,18px)/1.65 Questrial,Arial,sans-serif;
+  letter-spacing:-.012em;
+  scroll-behavior:smooth;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol{margin:0}
+body{
+  min-height:100vh;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 65% 40% at 85% 0%,#1f231d 0%,transparent 60%),var(--ink);
+  color:var(--paper);
+}
+a{color:var(--acid);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;transition:color .2s}
+a:hover{color:var(--paper)}
+:focus-visible{outline:3px solid #3ea3ff;outline-offset:4px}
+code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;
+  background:#ffffff12;border:1px solid #ffffff1a;border-radius:6px;padding:.08em .4em;color:var(--paper)
+}
+.icon{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.skip:not(:focus){position:absolute;width:0;height:0;overflow:hidden}
+.skip:focus{position:fixed;top:6px;left:10px;z-index:60;background:var(--acid);color:var(--ink);padding:8px 12px;border-radius:8px;text-decoration:none}
+
+/* Header matching Mavrix Technologies homepage */
+.legal-bar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;
+  padding:clamp(14px,1.6vw,22px) var(--pad);
+  background:#0a0b0ae8;border-bottom:1px solid var(--line);
+  font-family:Grotesk,Arial,sans-serif;letter-spacing:-.026em;
+}
+.legal-logo{
+  display:inline-flex;align-items:center;gap:.38em;
+  color:var(--paper);text-decoration:none;font-size:1.35em;letter-spacing:-.055em;
+  -webkit-text-stroke:.02em;flex-shrink:0;
+}
+.legal-logo img{
+  width:1.7em;height:auto;
+  filter:brightness(0) saturate(100%) invert(94%) sepia(76%) saturate(847%) hue-rotate(13deg) brightness(104%) contrast(96%);
+}
+.legal-nav{display:flex;align-items:center;gap:clamp(14px,2vw,28px);flex-wrap:wrap;font-size:.95em}
+.legal-nav a{
+  position:relative;color:var(--ash);text-decoration:none;padding-block:6px;white-space:nowrap;
+}
+.legal-nav a:hover,.legal-nav a[aria-current="page"]{color:var(--paper)}
+.legal-nav a[aria-current="page"]::after{
+  content:"";position:absolute;left:calc(50% - 2.5px);bottom:-2px;width:5px;height:5px;
+  border-radius:50%;background:var(--acid);
+}
+
+/* Main editorial column */
+main{
+  flex:1;width:100%;max-width:920px;margin:0 auto;
+  padding:clamp(42px,6vw,88px) clamp(20px,5vw,40px) clamp(56px,7vw,96px);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.7em;
+  font-family:Grotesk,Arial,sans-serif;font-size:.88em;letter-spacing:-.014em;color:#d7d9d3;
+  margin-bottom:1.1em;
+}
+.eyebrow i{
+  display:block;width:.52em;height:.52em;border-radius:50%;
+  background:var(--acid);box-shadow:0 0 12px #d6fa4a57;
+}
+h1,h2,h3{font-family:Grotesk,Arial,sans-serif;font-weight:400;color:var(--paper);line-height:1.05;letter-spacing:-.055em}
+h1{font-size:clamp(38px,6vw,78px);margin-bottom:.26em}
+h1 em,h2 em{color:var(--acid);font-style:normal;letter-spacing:0}
+h2{font-size:clamp(24px,2.7vw,34px);letter-spacing:-.04em;line-height:1.18;margin-top:2.1em;margin-bottom:.55em}
+h3{font-size:clamp(18px,1.7vw,22px);letter-spacing:-.03em;line-height:1.3;margin-top:1.35em;margin-bottom:.4em}
+.subtitle{font-size:clamp(16px,1.3vw,20px);color:#c3c4c0;max-width:60ch;margin-bottom:1.25em}
+.meta{
+  display:flex;flex-wrap:wrap;gap:6px 14px;
+  font-size:.9em;color:var(--ash);
+  padding:16px 0 22px;margin-bottom:28px;border-bottom:1px solid var(--line);
+}
+.meta strong{color:var(--paper);font-weight:400;font-family:Grotesk,Arial,sans-serif}
+.meta span{display:inline-flex;flex-wrap:wrap;gap:4px}
+p{color:#d3d4cf;margin-bottom:1em;max-width:72ch}
+ul,ol{margin-bottom:1.1em;padding-left:1.35em;color:#d3d4cf}
+li{margin-bottom:.45em}
+li ul{margin-top:.4em;margin-bottom:.2em}
+strong{color:var(--paper);font-weight:600}
+.small{font-size:.9em;color:var(--ash)}
+
+/* Sections & Callouts */
+.legal-section{padding:26px 0;border-top:1px solid var(--line)}
+.legal-section h2{margin-top:0}
+.callout{
+  background:var(--surface);border:1px solid #d6fa4a42;border-radius:16px;
+  padding:clamp(20px,3vw,28px);margin:28px 0;
+}
+.callout h2{margin-top:0;color:var(--acid)}
+.callout ul:last-child,.callout p:last-child{margin-bottom:0}
+.callout-accent{
+  background:linear-gradient(160deg,#151813 0%,var(--surface) 100%);
+  border-color:#d6fa4a66;
+}
+.callout-danger{
+  background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:16px;
+  padding:clamp(20px,3vw,28px);margin:28px 0;
+}
+.callout-danger h2{margin-top:0;color:var(--danger)}
+.callout-danger p:last-child{margin-bottom:0}
+.contact-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:clamp(20px,3vw,28px);margin-top:18px;
+}
+.contact-card p{margin-bottom:.5em}
+.contact-card p:last-child{margin-bottom:0}
+
+/* Pills matching homepage */
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:.65em;
+  width:fit-content;margin-top:.6em;
+  background:var(--acid);color:var(--ink);
+  border-radius:100px;padding:.8em 1.35em;
+  font-family:Grotesk,Arial,sans-serif;font-size:.95em;line-height:1;letter-spacing:-.02em;
+  text-decoration:none;transition:background-color .22s,color .22s,transform .22s;
+}
+.pill:hover{background:var(--paper);color:var(--ink);transform:translateY(-1px)}
+.pill-danger{background:#ff6b6b;color:#120808}
+.pill-danger:hover{background:#ff9494;color:#120808}
+
+/* Footer matching Mavrix Technologies homepage */
+.legal-footer{
+  display:flex;align-items:center;gap:.8em 1.25em;flex-wrap:wrap;
+  padding:1.8em var(--pad);border-top:1px solid var(--line);
+  font-family:Grotesk,Arial,sans-serif;font-size:.92em;letter-spacing:-.02em;color:var(--ash);
+}
+.legal-footer img{width:2.2em;height:auto}
+.legal-footer .links{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.legal-footer a{color:var(--ash);text-decoration:none}
+.legal-footer a:hover{color:var(--acid)}
+.legal-footer .top{margin-left:auto;display:inline-flex;align-items:center;gap:.45em;color:var(--paper)}
+.legal-footer .top .icon{transform:rotate(-90deg)}
+
+@media(max-width:680px){
+  .legal-bar{padding-block:14px}
+  .legal-logo{font-size:1.18em}
+  .legal-nav{gap:10px 16px;font-size:.9em}
+  .meta{flex-direction:column;gap:4px}
+  .legal-footer{font-size:.86em}
+  .legal-footer .top{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
