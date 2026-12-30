@@ -117,6 +117,9 @@
       move('.two',{xPercent:45},{xPercent:-85})
       move('.tv',{rotationY:-20,rotationZ:4},{rotationY:9,rotationZ:-5})
       move('.remote',{yPercent:18,rotation:21},{yPercent:-28,rotation:9})
+      move('.pm-card',{yPercent:6,rotation:-6},{yPercent:-5,rotation:-1})
+      move('.sf-card',{yPercent:6,rotation:6},{yPercent:-5,rotation:1})
+      move('.sun-arc',{scale:.92,yPercent:8},{scale:1.08,yPercent:-4})
 
       reveal(project.querySelector('.description'),{y:16})
       gsap.fromTo(art,{clipPath:'inset(5% 4% 1% 4% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'power1.out',scrollTrigger:{trigger:art,start:'top 105%',end:'top 52%',scrub:.35}})

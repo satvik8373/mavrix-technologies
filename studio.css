@@ -89,14 +89,15 @@ h1 b{display:block;line-height:inherit;letter-spacing:inherit;padding:.04em 0 .1
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw 3.6vw;align-items:start}
 .project{min-width:0}
 @media(min-width:761px){.gallery:not(.list) .project:nth-child(even){margin-top:6vw}
-.gallery:not(.list) .project:nth-child(3){margin-top:-6vw}
-.gallery:not(.list) .project:nth-child(4){margin-top:0}}
+.gallery:not(.list) .project:nth-child(odd):not(:first-child){margin-top:-6vw}
+.gallery:not(.list) .project:nth-child(4),.gallery:not(.list) .project:nth-child(6){margin-top:0}}
 .board{display:grid;place-items:center;aspect-ratio:1.235;position:relative;overflow:hidden;border-radius:1.1vw;isolation:isolate;container-type:inline-size}
 .description{margin-top:2em}
 .caption{gap:10px}
 .caption span{font-size:.94rem;color:var(--ash)}
 .caption h3{display:flex;gap:.34em;align-items:center}
 .caption img[src*="bio"]{filter:invert(1)}
+.caption img[src*="pranshi-icon"],.caption img[src*="suryoday-icon"]{background:#141615;padding:3px;object-fit:contain}
 .caption img{width:.88em;height:.88em;border-radius:21%;object-fit:cover}
 .description p,.services p,.bio p{font:clamp(17px,1.36vw,30px)/1.45 Questrial,Arial,sans-serif;letter-spacing:-.022em;color:var(--ash)}
 .description>p{margin-top:.94em;max-width:43ch}
@@ -192,6 +193,20 @@ html:has(dialog[open]){overflow:hidden}
 .fish.one{left:-3%;bottom:19%}
 .fish.two{right:2%;top:22%;scale:-.65 .65}
 .meflix{background:linear-gradient(155deg,#811b2d,#320813 61%,#16060d);perspective:1200px}
+.pranshi{background:radial-gradient(ellipse at 22% 16%,#4ac8f5 0%,#14689c 48%,#0a2c44 100%)}
+.pm-rings{position:absolute;width:96%;aspect-ratio:1;right:-32%;top:-26%;border-radius:50%;border:1px solid #d5f3ff33;box-shadow:0 0 0 42px #d5f3ff0d,0 0 0 88px #d5f3ff09}
+.suryoday{background:radial-gradient(ellipse at 72% 16%,#7d6124 0%,#2d2310 52%,#141009 100%)}
+.sun-arc{position:absolute;width:88%;aspect-ratio:1;left:50%;bottom:-56%;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,#f7cb4538 0%,#f7cb450d 55%,transparent 72%);border:1px solid #f7cb453d}
+.site-card{position:relative;z-index:1;width:76%;aspect-ratio:16/10.5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:10% 8% 7%;border-radius:14px;background:#f7fbff;color:#113047;border:1px solid #ffffffa8;box-shadow:0 22px 48px #051c2c66;transform:rotate(-4deg)}
+.sf-card{background:#12100b;color:#f5e7be;border:1px solid #f2ca524d;box-shadow:0 22px 48px #00000080;transform:rotate(4deg)}
+.site-chrome{position:absolute;inset:0 0 auto;height:14%;min-height:24px;display:flex;align-items:center;gap:5px;padding:0 12px;border-bottom:1px solid #0e2c441a;font-family:Grotesk,Arial,sans-serif;font-size:clamp(9px,1.9cqw,13px);letter-spacing:0;color:#2c5270b3}
+.sf-card .site-chrome{border-bottom-color:#f2ca5224;color:#e7d192b3}
+.site-chrome i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
+.site-chrome span{margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-card img{display:block;max-width:62%;max-height:58%;width:auto;height:auto;object-fit:contain}
+.pm-card img{max-width:34%;max-height:56%}
+.sf-card img{max-width:74%;max-height:60%}
+.site-card small{font-family:Questrial,Arial,sans-serif;font-size:clamp(10px,2.2cqw,14px);letter-spacing:.02em;opacity:.78;text-align:center}
 .tv{display:grid;place-items:center;width:86%;aspect-ratio:16/9;position:relative;transform:rotateY(-13deg) rotateZ(-3deg);background:radial-gradient(ellipse at 30% 110%,#461421,#101014 67%);box-shadow:0 0 0 3px #232022,0 0 0 4px #6b5759,0 -1vw 5vw #ee243459,0 3vw 2vw #0009;border-radius:.4vw}
 .tv img{width:60%}
 .tv:before,.tv:after{content:"";position:absolute;bottom:-6%;width:12%;height:7%;border:solid #1c181a;border-width:0 6px 4px 6px;transform:skew(-15deg);left:10%}
@@ -389,6 +404,8 @@ h1 em{letter-spacing:0}
   .tv{box-shadow:0 0 0 3px #232022,0 16px 28px #0008}
   .remote{box-shadow:0 12px 24px #0008}
   .profile{box-shadow:0 12px 28px #09507355}
+  .site-card{box-shadow:0 12px 24px #0006;width:82%;padding-top:12%}
+  .pm-rings{box-shadow:none}
   .preview .card-stage{max-width:340px;transform:rotate(-4deg);padding:6% 4%}
   .preview .card-stage img{box-shadow:0 14px 28px #0008}
   .board{container-type:normal}
