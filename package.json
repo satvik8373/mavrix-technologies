@@ -1,0 +1,7 @@
+{
+  "name": "mavrix-studio",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve@14.2.4 -l tcp://127.0.0.1:4183 --no-clipboard"
+  }
+}
