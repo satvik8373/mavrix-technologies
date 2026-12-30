@@ -9,14 +9,8 @@
     { "source": "/about", "destination": "/#studio", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/privacy/", "destination": "/privacy.html" },
-    { "source": "/privacy-policy", "destination": "/privacy.html" },
-    { "source": "/privacy-policy/", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/terms/", "destination": "/terms.html" },
-    { "source": "/account-deletion", "destination": "/account-deletion.html" },
-    { "source": "/account-deletion/", "destination": "/account-deletion.html" },
+    { "source": "/privacy-policy", "destination": "/privacy" },
+    { "source": "/privacy-policy/", "destination": "/privacy" },
     { "source": "/home/app-ads.txt", "destination": "/app-ads.txt" }
   ],
   "headers": [
